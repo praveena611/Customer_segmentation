@@ -1,0 +1,90 @@
+{
+    "model_version": "1.0.0",
+    "training_date": "2026-08-11T22:21:07.525324",
+    "dataset_file": "online_retail_II.xlsx",
+    "raw_dataset_rows": 1067371,
+    "clean_dataset_rows": 779425,
+    "number_of_customers": 5878,
+    "reference_date": "2011-12-10",
+    "number_of_clusters": 2,
+    "silhouette_score": 0.4386,
+    "features_used": [
+        "Recency",
+        "Frequency",
+        "Monetary"
+    ],
+    "preprocessing_steps": [
+        "Column normalization (Invoice -> InvoiceNo, Price -> UnitPrice, Customer ID -> CustomerID)",
+        "Multi-sheet aggregation",
+        "Missing CustomerID drop",
+        "Cancellation filter (InvoiceNo starts with 'C')",
+        "Positive Quantity & UnitPrice filter (> 0)",
+        "Duplicate rows drop",
+        "Log1p transformation",
+        "StandardScaler"
+    ],
+    "cluster_mapping": {
+        "0": "Lost Customers",
+        "1": "VIP Customers"
+    },
+    "cluster_summary": [
+        {
+            "Cluster": 0,
+            "Segment": "Lost Customers",
+            "Customer_Count": 3558,
+            "Avg_Recency": 299.64586846543,
+            "Avg_Frequency": 2.097807757166948,
+            "Avg_Monetary": 614.343188589095,
+            "Pct_Customers": 60.53,
+            "Pct_Revenue": 12.58
+        },
+        {
+            "Cluster": 1,
+            "Segment": "VIP Customers",
+            "Customer_Count": 2320,
+            "Avg_Recency": 50.55560344827586,
+            "Avg_Frequency": 12.717672413793103,
+            "Avg_Monetary": 6546.970346120689,
+            "Pct_Customers": 39.47,
+            "Pct_Revenue": 87.42
+        }
+    ],
+    "evaluation_metrics": {
+        "2": {
+            "inertia": 8588.985343295877,
+            "silhouette": 0.4386023012270002
+        },
+        "3": {
+            "inertia": 6354.343153426074,
+            "silhouette": 0.3477454491034673
+        },
+        "4": {
+            "inertia": 4921.2333452738085,
+            "silhouette": 0.36497078400572347
+        },
+        "5": {
+            "inertia": 4099.106078778312,
+            "silhouette": 0.3424961358761568
+        },
+        "6": {
+            "inertia": 3554.696268860982,
+            "silhouette": 0.3347964327358149
+        },
+        "7": {
+            "inertia": 3194.5009715515403,
+            "silhouette": 0.30663604807644523
+        },
+        "8": {
+            "inertia": 2902.433884952623,
+            "silhouette": 0.3033153691690236
+        },
+        "9": {
+            "inertia": 2656.56232790844,
+            "silhouette": 0.29252387787540013
+        },
+        "10": {
+            "inertia": 2467.3784663539072,
+            "silhouette": 0.29052511584322954
+        }
+    }
+}
